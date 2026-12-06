@@ -37,8 +37,8 @@ jobs:
         run: |
           FILES=$(ls *.apk *.zip *.ipa 2>/dev/null || true)
           gh release create "$TAG" -R ${{ github.repository }} \
-            --title "真果鉴/红果鉴 $TAG 预览版（debug 签名）" \
-            --notes "Android 预览 APK（arm64-v8a 主流手机 / armeabi-v7a 旧设备 / x86_64 模拟器）、Windows x64 便携压缩包、macOS 通用压缩包（未签名，首次打开需移除隔离属性）、iOS 未签名 IPA。未配置正式签名，安装时可能提示未知来源。" || true
+            --title "真果鉴/红果鉴 $TAG 预览版（Android + iOS）" \
+            --notes "本次仅包含 Android 与 iOS 构建产物：Android 为红果鉴/真果鉴预览 APK（arm64-v8a 主流手机 / armeabi-v7a 旧设备 / x86_64 模拟器，未配正式签名时为 debug 预览包）；iOS 为红果鉴/真果鉴未签名 .app 压缩包（文件名含 ios-unsigned-app.zip，不是可直接安装的 IPA，真机需自行签名或用 convert-ios-ipa 工作流）。本次不含 Windows / macOS 产物。" || true
           if [ -n "$FILES" ]; then
             gh release upload "$TAG" -R ${{ github.repository }} $FILES --clobber
           else
